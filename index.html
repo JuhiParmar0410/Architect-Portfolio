@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juhi Parmar | Architectural Technologist | Calgary</title>
+<meta name="description" content="Portfolio of Juhi Parmar, architectural technologist in Calgary. Revit drawing sets, NBC code review, building envelope detailing. SAIT Architectural Technologies, May 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf9f6;
+    --ink: #1c1a17;
+    --ink-soft: #55504a;
+    --oxide: #9c4126;
+    --hairline: rgba(28, 26, 23, 0.16);
+    --img-edge: #e6e1d8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--oxide);
+  }
+  .sheet-tag {
+    font-family: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  header.site {
+    border-bottom: 1px solid var(--hairline);
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 249, 246, 0.95);
+    backdrop-filter: blur(4px);
+  }
+  header.site .wrap {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 18px; padding-bottom: 18px;
+  }
+  .site-name { font-weight: 700; font-size: 15px; letter-spacing: 0.10em; text-transform: uppercase; }
+  nav a {
+    color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-left: 28px;
+  }
+  nav a:hover { color: var(--oxide); }
+
+  .hero { padding: 96px 0 84px; }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 84px);
+    font-weight: 700; line-height: 1.02; letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .hero .role {
+    margin-top: 18px; font-size: clamp(17px, 2.4vw, 22px); font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .hero .intro {
+    margin-top: 40px; max-width: 62ch; font-size: 18px; color: var(--ink);
+  }
+  .hero .intro p + p { margin-top: 14px; }
+
+  .index-strip { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .index-strip .wrap {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .index-strip a {
+    display: block; padding: 20px 16px 20px 0; text-decoration: none; color: var(--ink);
+    border-left: 1px solid var(--hairline); padding-left: 16px;
+  }
+  .index-strip a:first-child { border-left: none; padding-left: 0; }
+  .index-strip a:hover .idx-title { color: var(--oxide); }
+  .idx-no { font-size: 12px; color: var(--ink-soft); font-weight: 500; letter-spacing: 0.08em; }
+  .idx-title { display: block; font-weight: 600; font-size: 15px; margin-top: 2px; }
+  .idx-sub { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+
+  section.project { padding: 96px 0 40px; }
+  .proj-head { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: end; margin-bottom: 36px; }
+  .proj-no {
+    font-size: 15px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.10em;
+  }
+  .proj-head h2 {
+    font-size: clamp(30px, 4.6vw, 46px); font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.08; margin-top: 6px; text-transform: uppercase;
+  }
+  .proj-head .subtitle { margin-top: 10px; font-size: 17px; color: var(--ink-soft); }
+  .meta { border-top: 1px solid var(--hairline); font-size: 13.5px; }
+  .meta div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+  .meta dt { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+  .meta dd { text-align: right; font-weight: 500; }
+
+  figure.full { margin: 0 0 14px; }
+  figure img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--img-edge); background: #fff;
+  }
+  figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-soft); }
+  figcaption .sheet-tag { color: var(--oxide); margin-right: 8px; }
+  a.imglink { display: block; }
+  a.imglink:hover img { border-color: var(--oxide); }
+
+  .proj-body { display: grid; grid-template-columns: minmax(0, 62ch) 1fr; gap: 48px; margin: 44px 0 52px; }
+  .proj-body .desc p + p { margin-top: 14px; }
+  .stats { border-top: 1px solid var(--hairline); }
+  .stats div { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+  .stat-val { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .stat-key { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  .gallery figure { margin: 0; }
+
+  .divider { border: none; border-top: 1px solid var(--hairline); margin: 56px 0 0; }
+
+  section.about { padding: 96px 0; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 60ch) 1fr; gap: 64px; margin-top: 28px; }
+  .about-grid .desc p + p { margin-top: 14px; }
+  .facts h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin: 26px 0 8px; }
+  .facts h3:first-child { margin-top: 0; }
+  .facts ul { list-style: none; }
+  .facts li { padding: 7px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
+
+  section.contact { padding: 8px 0 120px; }
+  .contact-inner { border-top: 1px solid var(--ink); padding-top: 48px; }
+  .contact h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+  .contact .email {
+    display: inline-block; margin-top: 20px; font-size: clamp(19px, 3vw, 28px);
+    font-weight: 500; color: var(--oxide); text-decoration: none;
+    border-bottom: 2px solid var(--oxide);
+  }
+  .contact .email:hover { color: var(--ink); border-color: var(--ink); }
+  .contact p.note { margin-top: 22px; color: var(--ink-soft); max-width: 58ch; }
+
+  footer.site { border-top: 1px solid var(--hairline); }
+  footer.site .wrap {
+    display: flex; justify-content: space-between; padding-top: 20px; padding-bottom: 28px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+
+  @media (max-width: 800px) {
+    .proj-head, .proj-body, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .gallery { grid-template-columns: 1fr; }
+    .index-strip .wrap { grid-template-columns: 1fr 1fr; }
+    .index-strip a:nth-child(3) { border-left: none; padding-left: 0; }
+    .index-strip a { border-top: 1px solid var(--hairline); }
+    .index-strip a:nth-child(-n+2) { border-top: none; }
+    nav a { margin-left: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="site-name">Juhi Parmar</div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="label">Portfolio, 2023-2025</div>
+    <h1>Juhi<br>Parmar</h1>
+    <div class="role">Architectural Technologist, Calgary AB</div>
+    <div class="intro">
+      <p>I build Revit drawing sets that start where buildings actually start: in the code. Bylaw analysis, NBC review, occupant loads, egress, fire separations, then plans, sections, and envelope details that hold up against those numbers.</p>
+      <p>Diploma in Architectural Technologies, SAIT, May 2025. Recipient of the Golf Classics School of Construction Education Award.</p>
+    </div>
+  </div>
+</div>
+
+<div class="index-strip" id="projects">
+  <div class="wrap">
+    <a href="#mixed-horizon"><span class="idx-no">01</span><span class="idx-title">Mixed Horizon</span><span class="idx-sub">Mixed-use, 4 storeys</span></a>
+    <a href="#jezero-plaza"><span class="idx-no">02</span><span class="idx-title">Jezero Plaza</span><span class="idx-sub">Commercial, steel frame</span></a>
+    <a href="#urban-infill"><span class="idx-no">03</span><span class="idx-title">Urban Mixed-Use Infill</span><span class="idx-sub">Retail + 6 units</span></a>
+    <a href="#residential-house"><span class="idx-no">04</span><span class="idx-title">Residential House</span><span class="idx-sub">NBC Part 9 infill</span></a>
+  </div>
+</div>
+
+<section class="project" id="mixed-horizon">
+  <div class="wrap">
+    <div class="proj-head">
+      <div>
+        <div class="proj-no">01 / Capstone</div>
+        <h2>Mixed Horizon</h2>
+        <div class="subtitle">27-unit mixed-use development, 344 14 Street NW, Calgary</div>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Two-person team</dd></div>
+        <div><dt>Timeline</dt><dd>Jan - May 2025</dd></div>
+        <div><dt>Drawing set</dt><dd>34 sheets, Revit</dd></div>
+        <div><dt>Construction</dt><dd>Wood frame, 4 storeys</dd></div>
+      </dl>
+    </div>
+    <figure class="full">
+      <a class="imglink" href="images/mh-hero.jpg" target="_blank"><img src="images/mh-hero.jpg" alt="Mixed Horizon 3D view, a 4-storey wood-frame mixed-use building with ground floor commercial" loading="lazy"></a>
+      <figcaption><span class="sheet-tag">A0.0</span>Cover view. Ground-floor commercial with three residential levels above, on a 696.7 sq m infill lot in Hillhurst.</figcaption>
+    </figure>
+    <div class="proj-body">
+      <div class="desc">
+        <p>A capstone project on a real mid-block site in a real bylaw district: Commercial-Corridor 2, with neighbours, a bus stop on the frontage, and a rear lane. Co-developed in a shared Revit model with a project partner, from site analysis through envelope details.</p>
+        <p>The set opens with eight cited sections of the Calgary Land Use Bylaw translated into design parameters before any drawing began. The building lands at FAR 1.98 against the 2.8 maximum and roughly 13.5 m against the 16 m height limit. Life safety documentation maps egress travel on every level, and fire resistance ratings are colour-coded across 15 zones on all four building exposures.</p>
+      </div>
+      <div class="stats">
+        <div><div class="stat-val">34</div><div class="stat-key">sheet Revit drawing set</div></div>
+        <div><div class="stat-val">15.8 m</div><div class="stat-key">max residential egress travel, against a 45 m NBC limit</div></div>
+        <div><div class="stat-val">8</div><div class="stat-key">Land Use Bylaw sections cited and applied</div></div>
+        <div><div class="stat-val">27</div><div class="stat-key">residential units over ground-floor commercial</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure>
+        <a class="imglink" href="images/mh-spatial.jpg" target="_blank"><img src="images/mh-spatial.jpg" alt="Spatial separation sheet with colour-coded fire resistance ratings on all four elevations" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A0.07</span>Spatial separation. Fire resistance ratings colour-coded across 15 zones on all four exposures, from 45 minutes to 4 hours.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/mh-lifesafety.jpg" target="_blank"><img src="images/mh-lifesafety.jpg" alt="Life safety plans for all four levels with egress travel distances" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A0.08</span>Life safety plan, all four levels. Measured egress travel of 15.8 m residential and 19.6 m commercial against NBC limits of 45 m and 40 m.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/mh-elevations.jpg" target="_blank"><img src="images/mh-elevations.jpg" alt="South and north building elevations" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A4.02</span>South and north elevations. Parapet at roughly 13.5 m above grade, inside the 16 m bylaw maximum.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/mh-details.jpg" target="_blank"><img src="images/mh-details.jpg" alt="Envelope details including parapet, roof drain and foundation assemblies" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A6.06</span>Envelope details. Parapet, roof drain, floor-to-wall, and foundation assemblies with continuous air and vapour barrier.</figcaption>
+      </figure>
+    </div>
+    <hr class="divider">
+  </div>
+</section>
+
+<section class="project" id="jezero-plaza">
+  <div class="wrap">
+    <div class="proj-head">
+      <div>
+        <div class="proj-no">02 / Individual project</div>
+        <h2>Jezero Plaza</h2>
+        <div class="subtitle">Two-storey commercial development, 4416 16 Avenue NW, Calgary</div>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Solo, full set</dd></div>
+        <div><dt>Timeline</dt><dd>Sep - Dec 2024</dd></div>
+        <div><dt>Drawing set</dt><dd>23 sheets, Revit</dd></div>
+        <div><dt>Construction</dt><dd>Steel frame, noncombustible</dd></div>
+      </dl>
+    </div>
+    <figure class="full">
+      <a class="imglink" href="images/jp-hero.jpg" target="_blank"><img src="images/jp-hero.jpg" alt="Jezero Plaza rendering, a two-storey brick commercial building on 16 Avenue NW" loading="lazy"></a>
+      <figcaption><span class="sheet-tag">A08.02</span>Rendering. Six retail bays and four office suites on a 2,230 sq m corridor-commercial lot fronting the Trans-Canada Highway.</figcaption>
+    </figure>
+    <div class="proj-body">
+      <div class="desc">
+        <p>The largest building in this portfolio, produced entirely solo: 2,000 sq m of retail and office space documented across 23 sheets, from code review to structural framing.</p>
+        <p>The set is anchored by a full NBC 2023 Alberta Edition Building Code Review: occupancy classification under Groups D and E, construction type, sprinkler requirements, and a room-by-room occupant load calculation totalling 741. Spatial separation numbers are cross-checked between the code review form and the life safety plan, and the blank east and west elevations are the drawn consequence of the zero-percent opening allowance at the property lines.</p>
+        <p>Structure is an open web steel joist system on a concrete pile foundation, with bell piles, pile caps, and cast-in-place grade beams carried through the framing set and the 3D structural views.</p>
+      </div>
+      <div class="stats">
+        <div><div class="stat-val">741</div><div class="stat-key">calculated occupant load, NBC 2023 Alberta Edition</div></div>
+        <div><div class="stat-val">23</div><div class="stat-key">sheets produced independently</div></div>
+        <div><div class="stat-val">2,000 sq m</div><div class="stat-key">gross floor area, 6 retail units + 4 office suites</div></div>
+        <div><div class="stat-val">1h - 2h</div><div class="stat-key">fire resistance ratings verified on all four exposures</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure>
+        <a class="imglink" href="images/jp-render2.jpg" target="_blank"><img src="images/jp-render2.jpg" alt="Jezero Plaza rendering showing parking frontage and accessible stalls" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A08.02</span>Site approach. Marked accessible parking on the frontage, rear lane servicing behind.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/jp-structure.jpg" target="_blank"><img src="images/jp-structure.jpg" alt="3D structural view showing steel frame on concrete bell piles" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A08.01</span>Structure view. Open web steel joists and composite deck on a full grid of concrete bell piles and grade beams.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/jp-lifesafety.jpg" target="_blank"><img src="images/jp-lifesafety.jpg" alt="Life safety plan with egress and spatial separation analysis" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A00.01</span>Life safety plan. Egress and spatial separation across both levels, cross-referenced against the code review sheet.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/jp-stair.jpg" target="_blank"><img src="images/jp-stair.jpg" alt="Enlarged stair plans and 3D stair view" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A05.02</span>Enlarged stair plans. Both exit stairs in concrete block shafts, drawn in plan, section, and 3D.</figcaption>
+      </figure>
+    </div>
+    <hr class="divider">
+  </div>
+</section>
+
+<section class="project" id="urban-infill">
+  <div class="wrap">
+    <div class="proj-head">
+      <div>
+        <div class="proj-no">03 / Individual project</div>
+        <h2>Urban Mixed-Use Infill</h2>
+        <div class="subtitle">Retail with six dwelling units, 226 19 Street NW, Calgary</div>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Solo, full set</dd></div>
+        <div><dt>Timeline</dt><dd>Winter 2024</dd></div>
+        <div><dt>Drawing set</dt><dd>17 sheets, Revit</dd></div>
+        <div><dt>Construction</dt><dd>Wood frame, 3 storeys</dd></div>
+      </dl>
+    </div>
+    <figure class="full">
+      <a class="imglink" href="images/ui-hero.jpg" target="_blank"><img src="images/ui-hero.jpg" alt="Urban mixed-use infill 3D view, a three-storey building with glazed retail storefront" loading="lazy"></a>
+      <figcaption><span class="sheet-tag">A00-00</span>Cover view. Ground-floor retail behind a five-panel glazed storefront, six dwelling units above, on a 41 m by 14 m lot.</figcaption>
+    </figure>
+    <div class="proj-body">
+      <div class="desc">
+        <p>The most code-driven set of the four. A dedicated fire rating sheet applies colour-coded 45-minute, 1-hour, and 2-hour separations to all three floor plans, then proves the rated party wall and stair core run continuously in section from the main floor slab to the top of parapet. The separation strategy can be verified two ways, in plan and in section, which is exactly the check a plans examiner would make.</p>
+        <p>Every major assembly carries a calculated RSI value, not just a material list: R-22.6 exterior walls and slab, R-24.13 masonry fire wall, R-32.8 roof. The zoning summary lands the design at 0.98 FAR against a maximum of 1.0 on a neighbourhood commercial lot.</p>
+      </div>
+      <div class="stats">
+        <div><div class="stat-val">0.98</div><div class="stat-key">floor area ratio, against a C-N1 maximum of 1.0</div></div>
+        <div><div class="stat-val">R-32.8</div><div class="stat-key">calculated roof assembly value, with R-22.6 walls and slab</div></div>
+        <div><div class="stat-val">3</div><div class="stat-key">fire separation ratings mapped in plan and verified in section</div></div>
+        <div><div class="stat-val">17</div><div class="stat-key">sheets produced independently</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure>
+        <a class="imglink" href="images/ui-fire.jpg" target="_blank"><img src="images/ui-fire.jpg" alt="Fire rating sheet with colour-coded separations across three floor plans and a vertical section" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A08-01</span>Fire rating. 45-minute, 1-hour, and 2-hour separations on all three plans, with vertical continuity proven from slab to parapet.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/ui-details.jpg" target="_blank"><img src="images/ui-details.jpg" alt="Envelope details colour-coded by air, vapour and water control layers" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A06-01</span>Details. Roof, balcony, window head, rim joist, foundation, and storefront conditions, keyed to a three-layer air, vapour, and water control legend.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/ui-elevation.jpg" target="_blank"><img src="images/ui-elevation.jpg" alt="Front elevation line drawing" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A00-00</span>Front elevation. Brick above a fully glazed retail frontage, parapet at 32'-6".</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/ui-roof.jpg" target="_blank"><img src="images/ui-roof.jpg" alt="Roof plan with drainage slopes and 3D roof view" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A02-03</span>Roof plan. Four quadrants at 2% slope draining to internal roof drains, consistent with the sloped rigid insulation assembly.</figcaption>
+      </figure>
+    </div>
+    <hr class="divider">
+  </div>
+</section>
+
+<section class="project" id="residential-house">
+  <div class="wrap">
+    <div class="proj-head">
+      <div>
+        <div class="proj-no">04 / Team project</div>
+        <h2>Residential House</h2>
+        <div class="subtitle">Three-level single-family infill, 1410 21 Avenue NW, Calgary</div>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Two-person team</dd></div>
+        <div><dt>Timeline</dt><dd>Fall 2023</dd></div>
+        <div><dt>Drawing set</dt><dd>18 sheets, Revit</dd></div>
+        <div><dt>Construction</dt><dd>Wood frame, NBC Part 9</dd></div>
+      </dl>
+    </div>
+    <figure class="full">
+      <a class="imglink" href="images/rh-hero.jpg" target="_blank"><img src="images/rh-hero.jpg" alt="Residential house 3D view, a two-storey home with mono-pitch roof and lap siding" loading="lazy"></a>
+      <figcaption><span class="sheet-tag">A01.01</span>Cover view. Developed basement, main floor, and second floor under a single-slope roof, in Capitol Hill.</figcaption>
+    </figure>
+    <div class="proj-body">
+      <div class="desc">
+        <p>A first-semester grounding in NBC Part 9 housing, co-developed with a project partner. Different code part, different assembly logic, and a different scale from the three larger projects.</p>
+        <p>The specification sheet carries real insulation performance targets, R20 exterior walls, R12 foundation walls, and R40 roof, and the detail sheets follow through: every envelope condition is colour-coded by water, air, vapour, and thermal control layer, from the raised-heel roof truss down to the rim joist and foundation. Framing plans include two alternate second-floor layouts, and stair geometry is detailed to a 7 5/8" riser and 10" tread within Part 9 limits.</p>
+      </div>
+      <div class="stats">
+        <div><div class="stat-val">R20 / R12 / R40</div><div class="stat-key">specified wall, foundation, and roof assembly values</div></div>
+        <div><div class="stat-val">4</div><div class="stat-key">control layers traced through every envelope detail</div></div>
+        <div><div class="stat-val">2</div><div class="stat-key">alternate second-floor framing options drawn</div></div>
+        <div><div class="stat-val">18</div><div class="stat-key">sheet Revit drawing set</div></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure>
+        <a class="imglink" href="images/rh-roofdetails.jpg" target="_blank"><img src="images/rh-roofdetails.jpg" alt="Roof details with raised-heel truss and colour-coded control layers" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A07.01</span>Roof details. Raised-heel truss assembly with air, vapour, thermal, and water layers carried through the roof-to-wall transition.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/rh-section.jpg" target="_blank"><img src="images/rh-section.jpg" alt="Full building section from footing to ridge" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A04.01</span>Building section. Footing to ridge at 24'-6 7/8", with every assembly type keyed at each level.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/rh-stairs.jpg" target="_blank"><img src="images/rh-stairs.jpg" alt="Stair details with riser and tread callouts" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A06.03</span>Stair details. 7 5/8" riser and 10" tread, compliant with NBC Part 9 private stair limits.</figcaption>
+      </figure>
+      <figure>
+        <a class="imglink" href="images/rh-elevations.jpg" target="_blank"><img src="images/rh-elevations.jpg" alt="Front and rear elevations with lap siding" loading="lazy"></a>
+        <figcaption><span class="sheet-tag">A03.01</span>Front and rear elevations. Horizontal lap siding under a mono-pitch roof, second floor stepped back on the side elevations.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="label">About</div>
+    <div class="about-grid">
+      <div class="desc">
+        <p>I graduated from SAIT's Architectural Technologies diploma in May 2025, where I received the Golf Classics School of Construction Education Award. The four projects here span the program: a Part 9 house, two mixed-use buildings, and a steel-frame commercial development, two of them produced entirely on my own.</p>
+        <p>What I care about in a drawing set is that the numbers hold together. The code sheets are written first, and the plans, sections, and details that follow get checked against them. Two of these projects carry calculated RSI values for every major assembly; all four carry life safety documentation that traces to specific NBC clauses and bylaw sections.</p>
+        <p>Full project binders, from 17 to 34 sheets each, are available on request.</p>
+      </div>
+      <div class="facts">
+        <h3>Software</h3>
+        <ul>
+          <li>Revit</li>
+          <li>Bluebeam Revu</li>
+          <li>Twinmotion</li>
+          <li>Microsoft Word and Excel</li>
+        </ul>
+        <h3>Education</h3>
+        <ul>
+          <li>Diploma, Architectural Technologies, SAIT, May 2025</li>
+          <li>Golf Classics School of Construction Education Award</li>
+        </ul>
+        <h3>Languages</h3>
+        <ul>
+          <li>English, Hindi, Gujarati</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <h2>Get in touch</h2>
+      <a class="email" href="mailto:juhiparmar0410@gmail.com">juhiparmar0410@gmail.com</a>
+      <p class="note">Based in Calgary, Alberta. Open to architectural technologist, drafting, and BIM documentation roles.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Juhi Parmar, Calgary AB</div>
+    <div>All drawings and models are my own academic work, SAIT 2023-2025.</div>
+  </div>
+</footer>
+
+</body>
+</html>
